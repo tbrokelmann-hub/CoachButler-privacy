@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoachButler – Support &amp; Datenschutz</title>
+  <meta name="description" content="CoachButler – Dein Live-Cockpit am Spielfeldrand. Support, Kontakt und Datenschutzerklärung.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #111827;
+      --muted: #5b6472;
+      --accent: #1f9d55;
+      --accent-soft: rgba(31, 157, 85, 0.12);
+      --border: #e2e8f0;
+      --hero-bg: #081018;
+      --shadow: 0 10px 30px rgba(8, 16, 24, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #081018;
+        --surface: #111b24;
+        --surface-subtle: #16222d;
+        --text: #eef2f6;
+        --muted: #94a3b8;
+        --accent: #2ecc71;
+        --accent-soft: rgba(46, 204, 113, 0.14);
+        --border: #1f2e3d;
+        --hero-bg: #081018;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sprach-Sichtbarkeit */
+    [data-lang] {
+      display: none;
+    }
+
+    [data-lang].is-active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--hero-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+    }
+
+    .hero-image-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #081018;
+    }
+
+    .hero-image-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #081018;
+    }
+
+    .pill-support {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .pill-support:hover {
+      background: var(--accent);
+      color: #081018;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Support Card */
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .support-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .support-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 520px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #081018;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Policy Cards */
+    section.policy {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .policy-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    p, li {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .highlight-box {
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 16px 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-inner {
+        padding: 10px 10px 0;
+      }
+      .hero-image-wrap {
+        border-radius: 14px;
+      }
+      section.policy,
+      .support-card {
+        padding: 20px;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      [data-lang] { display: block; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-image-wrap">
+        <img id="hero-img" src="Header_CoachButler_DE.png" alt="CoachButler – Dein Live-Cockpit am Spielfeldrand">
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="topbar" aria-label="Sprachauswahl &amp; Support">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>CoachButler</span>
+      </div>
+      <div class="nav-actions">
+        <a href="#de" id="btn-de" class="pill active">Deutsch</a>
+        <a href="#en" id="btn-en" class="pill">English</a>
+        <a href="mailto:tbrokelmann@gmail.com?subject=CoachButler%20Support" class="pill pill-support">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================= DEUTSCH ================= -->
+    <div data-lang="de" class="is-active" lang="de">
+      <div class="support-card">
+        <div>
+          <h2>Support &amp; Feedback</h2>
+          <p>Fragen, Wünsche oder ein Fehler entdeckt? Schreib uns jederzeit direkt per E-Mail.</p>
+        </div>
+        <a class="cta-btn" href="mailto:tbrokelmann@gmail.com?subject=CoachButler%20Feedback">
+          ✉️ tbrokelmann@gmail.com
+        </a>
+      </div>
+
+      <section class="policy">
+        <div class="policy-header">
+          <h2>Datenschutzerklärung</h2>
+          <span class="meta">Stand: Dezember 2026</span>
+        </div>
+
+        <div class="highlight-box">
+          <strong>Kurzfassung:</strong> CoachButler funktioniert ohne Benutzerkonto, ohne Werbung und ohne Tracking. Alle deine Team- und Spieldaten bleiben auf deinem Gerät und optional in deiner persönlichen, privaten iCloud.
+        </div>
+
+        <h3>1. Verantwortlicher</h3>
+        <p>
+          Thomas Brokelmann<br>
+          [Mönchengladbach, Deutschland]<br>
+          E-Mail: <a href="mailto:tbrokelmann@gmail.com">tbrokelmann@gmail.com</a>
+        </p>
+
+        <h3>2. Grundsatz: Keine Datenerhebung durch den Entwickler</h3>
+        <p>
+          Der Schutz deiner Daten ist uns wichtig. <strong>CoachButler</strong> funktioniert ohne Benutzerkonto, ohne Werbung und ohne Analyse- oder Tracking-Dienste von Drittanbietern. Als Entwickler erheben, speichern oder verarbeiten wir keine personenbezogenen Daten auf eigenen Servern.
+        </p>
+
+        <h3>3. Lokale Speicherung &amp; privater iCloud-Sync</h3>
+        <ul>
+          <li><strong>Lokale Speicherung:</strong> Alle in CoachButler angelegten Daten (Teams, Spielernamen, Rückennummern, Positionen, Spielerfotos, Vereins- und Gegnerwappen, geplante Spiele, Spielverläufe und Statistiken) werden lokal auf deinem Gerät gespeichert.</li>
+          <li><strong>iCloud-Synchronisation (Apple CloudKit):</strong> Sofern du auf deinem Gerät bei iCloud angemeldet bist und iCloud für CoachButler aktiviert ist, werden deine Daten automatisch über deine persönliche, private iCloud-Datenbank (Apple CloudKit Private Database) zwischen deinen eigenen Apple-Geräten (z. B. iPhone und iPad) synchronisiert. Weder der Entwickler noch andere Nutzer haben Zugriff auf diese Daten. Es gelten die Datenschutzbestimmungen von Apple.</li>
+          <li><strong>Apple Watch:</strong> Die Übertragung von Spieltagskadern, Spielzeiten und Live-Ereignissen zwischen iPhone und Apple Watch erfolgt direkt und verschlüsselt über Apples WatchConnectivity-Framework.</li>
+        </ul>
+
+        <h3>4. Geräteberechtigungen</h3>
+        <ul>
+          <li><strong>Kamera:</strong> Wird ausschließlich auf deinen Wunsch genutzt, um Kaderlisten abzufotografieren und lokal auf dem Gerät zu erkennen.</li>
+          <li><strong>Fotomediathek:</strong> Wird ausschließlich genutzt, um Vereins- und Gegnerwappen, Spielerfotos oder Kaderbilder auszuwählen sowie von dir erstellte Spielberichts- und Instagram-Grafiken in deiner Fotomediathek zu speichern.</li>
+          <li><strong>Mitteilungen:</strong> Werden ausschließlich lokal auf deinem Gerät geplant, um dich am Ende einer Halbzeit oder Verlängerung (auch bei gesperrtem Bildschirm) zu benachrichtigen.</li>
+        </ul>
+
+        <h3>5. In-App-Käufe &amp; Abonnements</h3>
+        <p>
+          Käufe für <strong>CoachButler Pro</strong> (Monatsabo, Jahresabo oder einmaliger Lifetime-Kauf) sowie die Wiederherstellung von Käufen werden vollständig und sicher über Apples In-App-Kauf-System (StoreKit / App Store) abgewickelt. Wir erhalten dabei weder Zahlungsdaten noch deine Apple-ID. Es gelten die Datenschutzbestimmungen von Apple.
+        </p>
+
+        <h3>6. Export, Teilen &amp; Kontakt per E-Mail</h3>
+        <ul>
+          <li><strong>Export &amp; Teilen:</strong> Wenn du Spielberichte (PDF/Text), Saisonstatistiken, Instagram-Grafiken, Backups oder <code>.coachbutler</code>-Pakete für Co-Trainer teilst, erfolgt die Weitergabe ausschließlich auf deine aktive Veranlassung über das iOS-Teilen-Menü (z. B. AirDrop, Dateien-App, E-Mail oder Messenger).</li>
+          <li><strong>Feedback &amp; Support per E-Mail:</strong> Wenn du uns über die App oder direkt per E-Mail kontaktierst, werden deine E-Mail-Adresse, dein Nachrichtentext sowie ggf. freiwillig vorausgefüllte technische Angaben (App-Version, iOS-Version, Gerätetyp) ausschließlich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben.</li>
+        </ul>
+
+        <h3>7. Deine Rechte</h3>
+        <p>
+          Da alle App-Daten ausschließlich auf deinen Geräten und optional in deiner persönlichen iCloud liegen, hast du jederzeit die volle Kontrolle: Du kannst einzelne Spieler, Spiele oder Teams direkt in der App löschen oder die App samt lokaler Daten deinstallieren. Bei Fragen zum Datenschutz erreichst du uns jederzeit unter <a href="mailto:tbrokelmann@gmail.com">tbrokelmann@gmail.com</a>.
+        </p>
+      </section>
+    </div>
+
+    <!-- ================= ENGLISH ================= -->
+    <div data-lang="en" lang="en">
+      <div class="support-card">
+        <div>
+          <h2>Support &amp; Feedback</h2>
+          <p>Questions, feature requests, or found a bug? Feel free to reach out anytime via email.</p>
+        </div>
+        <a class="cta-btn" href="mailto:tbrokelmann@gmail.com?subject=CoachButler%20Feedback">
+          ✉️ tbrokelmann@gmail.com
+        </a>
+      </div>
+
+      <section class="policy">
+        <div class="policy-header">
+          <h2>Privacy Policy</h2>
+          <span class="meta">Effective Date: December 2026</span>
+        </div>
+
+        <div class="highlight-box">
+          <strong>In short:</strong> CoachButler works without user accounts, without ads, and without tracking. All your team and match data stays on your device and optionally in your personal, private iCloud.
+        </div>
+
+        <h3>1. Controller / Contact</h3>
+        <p>
+          Thomas Brokelmann<br>
+          [Mönchengladbach, Germany]<br>
+          Email: <a href="mailto:tbrokelmann@gmail.com">tbrokelmann@gmail.com</a>
+        </p>
+
+        <h3>2. Core Principle: No Data Collection by the Developer</h3>
+        <p>
+          Your privacy matters. <strong>CoachButler</strong> works without user accounts, without ads, and without third-party analytics or tracking SDKs. As the developer, we do not collect, store, or process any personal data on our own servers.
+        </p>
+
+        <h3>3. Local Storage &amp; Private iCloud Sync</h3>
+        <ul>
+          <li><strong>Local Storage:</strong> All data you enter in CoachButler (teams, player names, jersey numbers, positions, player photos, club and opponent crests, scheduled matches, match events, and statistics) is stored locally on your device.</li>
+          <li><strong>iCloud Sync (Apple CloudKit):</strong> If you are signed into iCloud and iCloud is enabled for CoachButler, your data is automatically synced across your own Apple devices (e.g., iPhone and iPad) using your personal Apple CloudKit Private Database. Neither the developer nor any other user can access your data. Apple's Privacy Policy applies to iCloud storage.</li>
+          <li><strong>Apple Watch:</strong> Syncing matchday squads, live clocks, and match events between iPhone and Apple Watch happens directly via Apple's WatchConnectivity framework.</li>
+        </ul>
+
+        <h3>4. Device Permissions</h3>
+        <ul>
+          <li><strong>Camera:</strong> Used solely when you choose to scan printed or written squad lists locally on your device.</li>
+          <li><strong>Photo Library:</strong> Used solely to select club/opponent crests, player photos, or squad images, and to save generated match report or Instagram graphics to your photo library.</li>
+          <li><strong>Notifications:</strong> Scheduled strictly locally on your device to alert you at the end of a half or extra time, even when your screen is locked.</li>
+        </ul>
+
+        <h3>5. In-App Purchases &amp; Subscriptions</h3>
+        <p>
+          Purchases for <strong>CoachButler Pro</strong> (monthly subscription, annual subscription, or one-time lifetime unlock) as well as purchase restoration are processed exclusively through Apple's In-App Purchase system (StoreKit / App Store). We do not receive your payment details or Apple ID. Apple's Privacy Policy applies.
+        </p>
+
+        <h3>6. Export, Sharing &amp; Email Support</h3>
+        <ul>
+          <li><strong>Export &amp; Sharing:</strong> When you share match reports (PDF/text), season statistics, Instagram graphics, backups, or <code>.coachbutler</code> co-coach packages, data is only shared at your explicit request via the iOS share sheet (e.g., AirDrop, Files, Mail, or Messenger).</li>
+          <li><strong>Feedback &amp; Email Support:</strong> If you contact us via email from the app or directly, your email address, message, and any optionally pre-filled technical details (app version, iOS version, device model) are used solely to respond to your inquiry and are never shared with third parties.</li>
+        </ul>
+
+        <h3>7. Your Rights</h3>
+        <p>
+          Since all app data resides solely on your devices and optionally in your personal iCloud, you remain in full control at all times: you can delete individual players, matches, or teams directly in the app or uninstall the app along with its local data. For any privacy questions, contact us anytime at <a href="mailto:tbrokelmann@gmail.com">tbrokelmann@gmail.com</a>.
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      &copy; 2026 CoachButler &middot; Thomas Brokelmann &middot;
+      <a href="mailto:tbrokelmann@gmail.com">tbrokelmann@gmail.com</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const heroImg = document.getElementById("hero-img");
+      const btnDe = document.getElementById("btn-de");
+      const btnEn = document.getElementById("btn-en");
+      const langBlocks = document.querySelectorAll("[data-lang]");
+
+      function setLanguage(lang, updateHash) {
+        const isEn = lang === "en";
+        const activeLang = isEn ? "en" : "de";
+
+        document.documentElement.lang = activeLang;
+        document.title = isEn
+          ? "CoachButler – Support & Privacy Policy"
+          : "CoachButler – Support & Datenschutz";
+
+        heroImg.src = isEn ? "Header_CoachButler_EN.png" : "Header_CoachButler_DE.png";
+        heroImg.alt = isEn
+          ? "CoachButler – Your Live Cockpit on the Sideline"
+          : "CoachButler – Dein Live-Cockpit am Spielfeldrand";
+
+        btnDe.classList.toggle("active", !isEn);
+        btnEn.classList.toggle("active", isEn);
+
+        langBlocks.forEach((block) => {
+          block.classList.toggle("is-active", block.getAttribute("data-lang") === activeLang);
+        });
+
+        if (updateHash) {
+          history.replaceState(null, "", "#" + activeLang);
+        }
+      }
+
+      function syncFromHashOrBrowser() {
+        if (window.location.hash === "#en") {
+          setLanguage("en", false);
+        } else if (window.location.hash === "#de") {
+          setLanguage("de", false);
+        } else {
+          const browserLang = (navigator.language || "de").toLowerCase();
+          setLanguage(browserLang.startsWith("de") ? "de" : "en", false);
+        }
+      }
+
+      btnDe.addEventListener("click", (e) => {
+        e.preventDefault();
+        setLanguage("de", true);
+      });
+
+      btnEn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setLanguage("en", true);
+      });
+
+      window.addEventListener("hashchange", syncFromHashOrBrowser);
+      syncFromHashOrBrowser();
+    })();
+  </script>
+</body>
+</html>
